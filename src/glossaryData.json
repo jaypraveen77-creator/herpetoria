@@ -1,0 +1,787 @@
+[
+  {
+    "term": "Amphibian",
+    "definition": "A vertebrate belonging to class Amphibia, including frogs, salamanders and caecilians.",
+    "category": "Basic Herpetology"
+  },
+  {
+    "term": "Anuran",
+    "definition": "An amphibian belonging to the order Anura, which includes frogs and toads. Adult anurans generally lack tails.",
+    "category": "Basic Herpetology"
+  },
+  {
+    "term": "Caecilian",
+    "definition": "A limbless amphibian belonging to the order Gymnophiona. Many species are fossorial, while some are aquatic or semiaquatic.",
+    "category": "Basic Herpetology"
+  },
+  {
+    "term": "Ectothermy",
+    "definition": "A physiological condition in which an animal's body temperature depends substantially on external heat sources and environmental conditions.",
+    "category": "Basic Herpetology"
+  },
+  {
+    "term": "Herpetofauna",
+    "definition": "The amphibians and reptiles occurring in a particular place or region.",
+    "category": "Basic Herpetology"
+  },
+  {
+    "term": "Herpetology",
+    "definition": "The branch of zoology concerned with amphibians and reptiles.",
+    "category": "Basic Herpetology"
+  },
+  {
+    "term": "Larva",
+    "definition": "An immature developmental stage that differs structurally from the adult. Frog larvae are commonly called tadpoles.",
+    "category": "Basic Herpetology"
+  },
+  {
+    "term": "Metamorphosis",
+    "definition": "Developmental transformation from a larval form into a substantially different juvenile or adult form, as in many amphibians.",
+    "category": "Basic Herpetology"
+  },
+  {
+    "term": "Reptile",
+    "definition": "A member of the reptilian evolutionary lineage, including turtles, crocodilians, tuatara, lizards and snakes. Modern reptiles are a diverse group of amniote vertebrates.",
+    "category": "Basic Herpetology"
+  },
+  {
+    "term": "Squamate",
+    "definition": "A reptile belonging to the order Squamata, which includes lizards, snakes and amphisbaenians.",
+    "category": "Basic Herpetology"
+  },
+  {
+    "term": "Tadpole",
+    "definition": "The aquatic larval stage of a frog or toad, typically possessing a tail and undergoing metamorphosis.",
+    "category": "Basic Herpetology"
+  },
+  {
+    "term": "Taxon / taxa",
+    "definition": "A named classification unit, such as a species, genus or family. Taxon is singular; taxa is plural.",
+    "category": "Basic Herpetology"
+  },
+  {
+    "term": "Autotomy",
+    "definition": "The shedding of a body part, commonly the tail in some lizards, as a defensive response. Regeneration may follow, but the replacement tail can differ structurally from the original.",
+    "category": "Identification and Morphology"
+  },
+  {
+    "term": "Body condition",
+    "definition": "An assessment of an animal's apparent physical condition, potentially including body mass relative to size, fat reserves or visible emaciation. Visual assessment alone has limitations.",
+    "category": "Identification and Morphology"
+  },
+  {
+    "term": "Character state",
+    "definition": "A particular form of a morphological, behavioural, ecological or molecular character; for example, a toe pad being present or absent.",
+    "category": "Identification and Morphology"
+  },
+  {
+    "term": "Clade",
+    "definition": "A group consisting of a common ancestor and all its descendants.",
+    "category": "Identification and Morphology"
+  },
+  {
+    "term": "Diagnostic character",
+    "definition": "A feature or combination of features useful for distinguishing one taxon from similar taxa.",
+    "category": "Identification and Morphology"
+  },
+  {
+    "term": "Dorsal",
+    "definition": "Relating to the upper or back surface of an animal.",
+    "category": "Identification and Morphology"
+  },
+  {
+    "term": "Dorsolateral fold",
+    "definition": "A raised fold of skin running along the back's side in certain frogs. Its presence, shape and extent can assist identification in some groups.",
+    "category": "Identification and Morphology"
+  },
+  {
+    "term": "Ecdysis",
+    "definition": "The shedding of the outer skin layer, commonly observed in reptiles as part of normal growth and skin renewal.",
+    "category": "Identification and Morphology"
+  },
+  {
+    "term": "External morphology",
+    "definition": "The observable external form and structural features of an organism, including body proportions, scales, skin texture and toe structure.",
+    "category": "Identification and Morphology"
+  },
+  {
+    "term": "Femoral pores",
+    "definition": "Pores along the thigh region of certain lizards, especially in some groups of geckos and other squamates. Their development and distribution may assist identification.",
+    "category": "Identification and Morphology"
+  },
+  {
+    "term": "Interdigital webbing",
+    "definition": "Skin connecting the digits of a foot. Its extent can be useful in amphibian identification and may relate to locomotion.",
+    "category": "Identification and Morphology"
+  },
+  {
+    "term": "Morphology",
+    "definition": "The form and structural features of an organism, including external and internal anatomy.",
+    "category": "Identification and Morphology"
+  },
+  {
+    "term": "Scale count",
+    "definition": "A count of specified scales following a standardised method. In reptiles, scale counts may be important taxonomic characters.",
+    "category": "Identification and Morphology"
+  },
+  {
+    "term": "Sexual dimorphism",
+    "definition": "Differences in appearance or body characteristics between males and females of the same species, such as body size, colouration or secondary sexual characters.",
+    "category": "Identification and Morphology"
+  },
+  {
+    "term": "Species complex",
+    "definition": "A group of closely related or similar taxa that may be difficult to distinguish without additional morphological, acoustic, genetic or other evidence.",
+    "category": "Identification and Morphology"
+  },
+  {
+    "term": "Tympanum",
+    "definition": "The external eardrum region visible in many frogs. Its size, position and visibility may help distinguish some taxa.",
+    "category": "Identification and Morphology"
+  },
+  {
+    "term": "Voucher specimen",
+    "definition": "A physical specimen deposited in a recognised collection for future examination. Collection requires appropriate permits, ethical justification and compliance with applicable laws.",
+    "category": "Identification and Morphology"
+  },
+  {
+    "term": "Amplexus",
+    "definition": "A mating embrace in many frogs and toads. Its position, duration and form vary among taxa.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Basking",
+    "definition": "Behaviour in which an animal exposes itself to a heat source, commonly sunlight, to influence its body temperature.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Calling",
+    "definition": "Vocal behaviour used for communication. In frogs, calls may serve advertisement, territorial, courtship, release or distress functions. A call alone may not establish species identity.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Calling bout",
+    "definition": "A defined period of calling activity by an individual or group, according to the survey's recording protocol.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Crepuscular",
+    "definition": "Primarily active around dawn or dusk.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Diurnal",
+    "definition": "Primarily active during daylight.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Display behaviour",
+    "definition": "A visible or acoustic action that may function in courtship, territorial interactions, threat or communication.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Foraging",
+    "definition": "Searching for, pursuing or obtaining food.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Locomotion",
+    "definition": "Movement from one location to another, including walking, climbing, jumping, swimming and burrowing.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Mating behaviour",
+    "definition": "Behaviour associated with courtship, mate attraction, mating or related reproductive interactions.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Nocturnal",
+    "definition": "Primarily active at night.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Predation",
+    "definition": "An interaction in which one organism captures and consumes another organism.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Thermoregulation",
+    "definition": "Behavioural or physiological processes that influence body temperature. In many ectotherms, behavioural thermoregulation involves selecting different thermal environments.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Territorial behaviour",
+    "definition": "Behaviour associated with defending or maintaining access to an area or resource.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Activity pattern",
+    "definition": "The timing and distribution of an animal's activity across a day, night, season or other period.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Antipredator behaviour",
+    "definition": "Behaviour that reduces the likelihood of detection, capture or injury by predators, such as freezing, fleeing, hiding or defensive displays.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Autonomous observation",
+    "definition": "An observation made without deliberately provoking or manipulating the animal's behaviour.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Refuge use",
+    "definition": "Use of a shelter or protected location for resting, avoiding predators, maintaining suitable environmental conditions or performing other activities.",
+    "category": "Behaviour and Activity"
+  },
+  {
+    "term": "Canopy cover",
+    "definition": "The proportion of the ground covered by the vertical projection of vegetation crowns, measured using a specified method.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Ecological niche",
+    "definition": "The set of environmental conditions, resources and ecological interactions associated with a species' persistence and role in an ecosystem.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Habitat",
+    "definition": "The environmental setting in which an organism lives, including its physical structure, resources and relevant biotic and abiotic conditions.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Habitat heterogeneity",
+    "definition": "Variation in habitat conditions or structural features across a defined area. It can occur at multiple spatial scales.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Habitat quality",
+    "definition": "The extent to which a habitat provides the conditions and resources needed for an organism's survival, growth and reproduction.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Habitat selection",
+    "definition": "A process in which an animal uses some available habitats disproportionately to others. Demonstrating selection requires information about habitat availability as well as use.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Habitat use",
+    "definition": "The habitats in which an organism is observed or recorded. Habitat use alone does not demonstrate preference or selection.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Leaf litter",
+    "definition": "Dead leaves and other decomposing plant material covering the ground, providing shelter, moisture-retaining conditions and resources for many organisms.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Microhabitat",
+    "definition": "The immediate, fine-scale environment used by an organism, such as leaf litter, a rock crevice, a tree trunk or vegetation beside water.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Microhabitat preference",
+    "definition": "Disproportionate use of a microhabitat relative to its availability, ideally evaluated with a suitable sampling design and statistical analysis.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Perch",
+    "definition": "A surface or structure on which an animal rests, calls, hunts or performs other behaviours.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Refuge",
+    "definition": "A place used for shelter, such as a crevice, burrow, log, leaf litter or dense vegetation.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Substrate",
+    "definition": "The surface or material on which an animal rests or moves, such as soil, rock, bark, leaf litter or a building wall.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Thermal environment",
+    "definition": "The range and spatial distribution of temperatures experienced or potentially available to an animal within its surroundings.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Vegetation structure",
+    "definition": "The physical arrangement of vegetation, including height, density, layering and the distribution of trees, shrubs and ground cover.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Fossorial",
+    "definition": "Adapted to, or commonly living in, underground environments.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Arboreal",
+    "definition": "Primarily associated with trees or other elevated vegetation.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Terrestrial",
+    "definition": "Primarily associated with the ground or land environment.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Aquatic",
+    "definition": "Primarily living in or closely associated with water.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Semiaquatic",
+    "definition": "Using both aquatic and terrestrial environments during some part of the life cycle or daily activity.",
+    "category": "Habitat and Microhabitat"
+  },
+  {
+    "term": "Active search",
+    "definition": "A survey method in which an observer systematically searches suitable places for organisms using a defined protocol.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Call survey",
+    "definition": "A survey that detects animals through their vocalisations, commonly used for frogs. Detection depends on calling behaviour, weather, background noise and observer ability.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Detection",
+    "definition": "Recording evidence that an organism is present, such as a visual sighting, call, photograph or other reliable sign.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Detection probability",
+    "definition": "The probability of detecting a species during a survey when it is actually present under the conditions being studied.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Encounter",
+    "definition": "A documented detection event. One encounter is not automatically equivalent to one individual.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Encounter rate",
+    "definition": "The number of defined encounters per unit of survey effort, such as observations per hour or per kilometre. The encounter definition and effort denominator must be consistent.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Effort",
+    "definition": "The amount of sampling undertaken, measured using a defined unit such as observer-hours, transect length, trap-nights or survey duration.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Fixed-effort survey",
+    "definition": "A survey in which sampling effort is standardised, such as one observer searching for one hour at each site.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Line transect",
+    "definition": "A survey conducted along a defined line or route, recording detections according to a specified protocol.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Nocturnal survey",
+    "definition": "A survey conducted at night to document organisms that are active or more detectable during nocturnal periods.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Occupancy",
+    "definition": "The proportion of defined sampling units occupied by a species, estimated from detection data and, where appropriate, a model that accounts for imperfect detection.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Opportunistic record",
+    "definition": "An observation made outside a formal, standardised sampling design. It can be valuable for documenting distribution or natural history but may not be directly comparable with standardised survey data.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Point count",
+    "definition": "A survey conducted from a defined location during a specified period. It is commonly used for birds and can be adapted to other taxa with appropriate methods.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Replicate survey",
+    "definition": "A repeated survey of the same sampling unit or comparable units, used to assess variation or support statistical estimation.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Sampling design",
+    "definition": "The planned arrangement of sampling locations, times, methods and effort used to address a research question.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Search image",
+    "definition": "The mental representation of the visual features an observer expects to find when searching for a target organism. Observer experience can influence detection.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Standardisation",
+    "definition": "Using consistent methods, effort, definitions and recording procedures to improve comparability among surveys.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Timed search",
+    "definition": "A search conducted for a predetermined duration, with effort recorded consistently.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Visual encounter survey (VES)",
+    "definition": "A method in which observers systematically search for visible animals within a defined area or along a route for a specified duration.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Weather conditions",
+    "definition": "Environmental conditions during a survey, including temperature, rainfall, humidity, wind and cloud cover. Record relevant variables consistently rather than relying only on general descriptions.",
+    "category": "Ecological Survey Methods"
+  },
+  {
+    "term": "Abundance",
+    "definition": "The number of individuals in a defined area or population. Raw observation counts may not represent true abundance when detection is incomplete or individuals can be encountered repeatedly.",
+    "category": "Biodiversity and Ecological Interpretation"
+  },
+  {
+    "term": "Alpha diversity",
+    "definition": "Biodiversity within a particular sampling unit or site.",
+    "category": "Biodiversity and Ecological Interpretation"
+  },
+  {
+    "term": "Beta diversity",
+    "definition": "Variation in species composition among sites or sampling units. Its measurement depends on the selected index and analytical approach.",
+    "category": "Biodiversity and Ecological Interpretation"
+  },
+  {
+    "term": "Community composition",
+    "definition": "The identity and relative representation of species within a defined ecological community.",
+    "category": "Biodiversity and Ecological Interpretation"
+  },
+  {
+    "term": "Detectability",
+    "definition": "The extent to which a species can be detected under particular survey conditions, influenced by behaviour, habitat, observer skill and method.",
+    "category": "Biodiversity and Ecological Interpretation"
+  },
+  {
+    "term": "Diversity index",
+    "definition": "A numerical measure summarising aspects of biodiversity, often combining species richness and the distribution of observations among species.",
+    "category": "Biodiversity and Ecological Interpretation"
+  },
+  {
+    "term": "Evenness",
+    "definition": "The extent to which observations or individuals are distributed evenly among species in a community.",
+    "category": "Biodiversity and Ecological Interpretation"
+  },
+  {
+    "term": "Local extinction",
+    "definition": "The disappearance of a species from a particular area while it persists elsewhere. Failure to detect a species in a survey is not sufficient evidence of local extinction.",
+    "category": "Biodiversity and Ecological Interpretation"
+  },
+  {
+    "term": "Relative abundance",
+    "definition": "The proportion of recorded individuals or observations attributed to a species within a defined dataset. It is not necessarily the species' true proportion in the population.",
+    "category": "Biodiversity and Ecological Interpretation"
+  },
+  {
+    "term": "Richness",
+    "definition": "The number of distinct species recorded in a defined sampling unit or dataset.",
+    "category": "Biodiversity and Ecological Interpretation"
+  },
+  {
+    "term": "Shannon diversity index",
+    "definition": "A diversity measure incorporating species richness and the distribution of observations among species. Its interpretation depends on sampling design and data quality.",
+    "category": "Biodiversity and Ecological Interpretation"
+  },
+  {
+    "term": "Simpson diversity",
+    "definition": "A family of diversity measures based on the probabilities of encounters involving the same or different species. The exact form of the index should always be specified.",
+    "category": "Biodiversity and Ecological Interpretation"
+  },
+  {
+    "term": "Species accumulation curve",
+    "definition": "A curve showing how the number of recorded species increases with sampling effort or additional samples.",
+    "category": "Biodiversity and Ecological Interpretation"
+  },
+  {
+    "term": "Species inventory",
+    "definition": "A compiled list of species documented within a defined place, time period or survey programme.",
+    "category": "Biodiversity and Ecological Interpretation"
+  },
+  {
+    "term": "Turnover",
+    "definition": "Change in species composition between locations or periods.",
+    "category": "Biodiversity and Ecological Interpretation"
+  },
+  {
+    "term": "Pseudoreplication",
+    "definition": "Treating non-independent observations or samples as independent replicates, potentially overstating the amount of independent evidence.",
+    "category": "Biodiversity and Ecological Interpretation"
+  },
+  {
+    "term": "Correlation",
+    "definition": "A statistical association between variables. Correlation alone does not establish a causal relationship.",
+    "category": "Biodiversity and Ecological Interpretation"
+  },
+  {
+    "term": "Adaptive radiation",
+    "definition": "Diversification of a lineage into multiple forms or species associated with different ecological opportunities or niches.",
+    "category": "Evolution, Biogeography and Taxonomy"
+  },
+  {
+    "term": "Biogeography",
+    "definition": "The study of the geographic distribution of organisms through space and time, including the processes that shape those distributions.",
+    "category": "Evolution, Biogeography and Taxonomy"
+  },
+  {
+    "term": "Clade",
+    "definition": "A lineage comprising a common ancestor and all its descendants.",
+    "category": "Evolution, Biogeography and Taxonomy"
+  },
+  {
+    "term": "Convergent evolution",
+    "definition": "The independent evolution of similar traits in different lineages, often under similar functional or environmental pressures.",
+    "category": "Evolution, Biogeography and Taxonomy"
+  },
+  {
+    "term": "Dispersal",
+    "definition": "Movement of organisms from one area or population to another, potentially enabling colonisation and gene flow.",
+    "category": "Evolution, Biogeography and Taxonomy"
+  },
+  {
+    "term": "Endemic",
+    "definition": "Native to and naturally restricted to a defined geographic area. Always specify the area, such as an island, mountain range or biogeographic region.",
+    "category": "Evolution, Biogeography and Taxonomy"
+  },
+  {
+    "term": "Evolutionary lineage",
+    "definition": "A line of descent through successive generations, potentially including multiple populations or species.",
+    "category": "Evolution, Biogeography and Taxonomy"
+  },
+  {
+    "term": "Gene flow",
+    "definition": "The movement of genetic variants among populations through reproduction and the movement of individuals or their reproductive material.",
+    "category": "Evolution, Biogeography and Taxonomy"
+  },
+  {
+    "term": "Phylogeny",
+    "definition": "An inferred evolutionary history and relationship structure among organisms or lineages.",
+    "category": "Evolution, Biogeography and Taxonomy"
+  },
+  {
+    "term": "Phylogenetic tree",
+    "definition": "A diagram representing a hypothesis about evolutionary relationships. Branching patterns should be interpreted according to the tree's methods, data and assumptions.",
+    "category": "Evolution, Biogeography and Taxonomy"
+  },
+  {
+    "term": "Systematics",
+    "definition": "The study of organismal diversity and evolutionary relationships, including classification and the reconstruction of evolutionary history.",
+    "category": "Evolution, Biogeography and Taxonomy"
+  },
+  {
+    "term": "Taxonomy",
+    "definition": "The practice of describing, naming and classifying organisms.",
+    "category": "Evolution, Biogeography and Taxonomy"
+  },
+  {
+    "term": "Synonym",
+    "definition": "An alternative scientific name referring to the same taxon under a particular taxonomic treatment. Synonymy may change as taxonomic knowledge develops.",
+    "category": "Evolution, Biogeography and Taxonomy"
+  },
+  {
+    "term": "Sympatry",
+    "definition": "Occurrence of two or more taxa within the same geographic area, potentially allowing them to encounter one another.",
+    "category": "Evolution, Biogeography and Taxonomy"
+  },
+  {
+    "term": "Syntopy",
+    "definition": "Occurrence of two or more taxa in the same local habitat or sampling area. It is more spatially specific than sympatry.",
+    "category": "Evolution, Biogeography and Taxonomy"
+  },
+  {
+    "term": "Cryptic species",
+    "definition": "Distinct evolutionary species that are difficult to distinguish using external morphology alone.",
+    "category": "Evolution, Biogeography and Taxonomy"
+  },
+  {
+    "term": "Species delimitation",
+    "definition": "The process of evaluating whether populations or lineages represent distinct species using appropriate evidence and analytical methods.",
+    "category": "Evolution, Biogeography and Taxonomy"
+  },
+  {
+    "term": "Biosecurity",
+    "definition": "Practices that reduce the risk of transferring pathogens, invasive organisms or contaminants between animals, habitats and survey sites.",
+    "category": "Conservation and Responsible Fieldwork"
+  },
+  {
+    "term": "Conservation status",
+    "definition": "An assessment of a taxon's risk of extinction or conservation condition under a specified system and assessment date.",
+    "category": "Conservation and Responsible Fieldwork"
+  },
+  {
+    "term": "IUCN Red List category",
+    "definition": "A category assigned through an assessment under the IUCN Red List framework. Categories include Least Concern, Near Threatened, Vulnerable, Endangered, Critically Endangered, Extinct in the Wild and Extinct; Data Deficient and Not Evaluated have distinct meanings. A missing entry must not be interpreted as Least Concern.",
+    "category": "Conservation and Responsible Fieldwork"
+  },
+  {
+    "term": "In situ",
+    "definition": "In the original place or natural setting. An in situ observation is documented without relocating the animal.",
+    "category": "Conservation and Responsible Fieldwork"
+  },
+  {
+    "term": "Ex situ",
+    "definition": "Outside the natural setting, such as in a captive facility or managed collection.",
+    "category": "Conservation and Responsible Fieldwork"
+  },
+  {
+    "term": "Habitat fragmentation",
+    "definition": "The division of continuous habitat into smaller or more isolated patches, often through land-use change or infrastructure development.",
+    "category": "Conservation and Responsible Fieldwork"
+  },
+  {
+    "term": "Human–wildlife conflict",
+    "definition": "Interactions between people and wildlife that result in actual or perceived harm, loss, risk or competition over resources.",
+    "category": "Conservation and Responsible Fieldwork"
+  },
+  {
+    "term": "Invasive alien species",
+    "definition": "A non-native species whose introduction and spread cause, or are likely to cause, adverse ecological, economic or social impacts. Not every non-native species is invasive.",
+    "category": "Conservation and Responsible Fieldwork"
+  },
+  {
+    "term": "Road mortality",
+    "definition": "Death of animals caused by collisions with vehicles or other road-related hazards.",
+    "category": "Conservation and Responsible Fieldwork"
+  },
+  {
+    "term": "Threatened species",
+    "definition": "A term often used for species assessed as Vulnerable, Endangered or Critically Endangered under the IUCN Red List framework. Always specify the assessment system being used.",
+    "category": "Conservation and Responsible Fieldwork"
+  },
+  {
+    "term": "Ethical herping",
+    "definition": "Observing amphibians and reptiles while minimising disturbance, avoiding unnecessary handling and protecting animals and their habitats.",
+    "category": "Conservation and Responsible Fieldwork"
+  },
+  {
+    "term": "Sensitive locality",
+    "definition": "A location whose disclosure could increase risks to a species, such as collection pressure, disturbance or persecution.",
+    "category": "Conservation and Responsible Fieldwork"
+  },
+  {
+    "term": "Citizen science",
+    "definition": "Scientific work involving public participation in activities such as data collection, species documentation or analysis.",
+    "category": "Observation Records and Evidence"
+  },
+  {
+    "term": "Confidence level",
+    "definition": "A recorded indication of how certain an observer is about an identification or other observation. It should use defined categories and does not automatically represent a statistically calibrated probability.",
+    "category": "Observation Records and Evidence"
+  },
+  {
+    "term": "Data provenance",
+    "definition": "Information describing where data originated, how it was collected, and what processing or changes it underwent.",
+    "category": "Observation Records and Evidence"
+  },
+  {
+    "term": "Georeferencing",
+    "definition": "Associating a record or observation with a geographic location, usually using coordinates or a mapped location.",
+    "category": "Observation Records and Evidence"
+  },
+  {
+    "term": "GPS accuracy",
+    "definition": "An estimate of positional uncertainty associated with a geographic location. The recorded coordinates should not be treated as perfectly precise.",
+    "category": "Observation Records and Evidence"
+  },
+  {
+    "term": "Identification",
+    "definition": "The process of assigning an organism to a taxonomic group using available evidence.",
+    "category": "Observation Records and Evidence"
+  },
+  {
+    "term": "Identification uncertainty",
+    "definition": "Uncertainty about an organism's identity, which may arise from poor images, incomplete diagnostic characters, similar species or changing taxonomy.",
+    "category": "Observation Records and Evidence"
+  },
+  {
+    "term": "Metadata",
+    "definition": "Information describing a record, such as date, time, coordinates, observer, camera settings and identification notes.",
+    "category": "Observation Records and Evidence"
+  },
+  {
+    "term": "Photographic voucher",
+    "definition": "A photograph retained as evidence for an observation or identification, ideally linked to date, location, observer and other relevant metadata.",
+    "category": "Observation Records and Evidence"
+  },
+  {
+    "term": "Record validation",
+    "definition": "Checking an observation for plausibility, completeness, identification support and consistency with available evidence.",
+    "category": "Observation Records and Evidence"
+  },
+  {
+    "term": "Repeat encounter",
+    "definition": "A subsequent detection that may involve the same individual or another individual of the same species. Individual identity should not be assumed without evidence.",
+    "category": "Observation Records and Evidence"
+  },
+  {
+    "term": "Verifiable record",
+    "definition": "An observation supported by evidence that another person can examine, such as diagnostic photographs, recordings, specimen documentation or detailed field notes.",
+    "category": "Observation Records and Evidence"
+  },
+  {
+    "term": "Unconfirmed identification",
+    "definition": "An identification that remains uncertain or lacks sufficient evidence for the stated taxonomic level.",
+    "category": "Observation Records and Evidence"
+  },
+  {
+    "term": "Voucher recording",
+    "definition": "The process of preserving evidence associated with an observation, including photographs, sound recordings, notes or, where legally and ethically justified, a specimen.",
+    "category": "Observation Records and Evidence"
+  },
+  {
+    "term": "Abiotic factor",
+    "definition": "A non-living environmental component, such as temperature, rainfall, humidity, soil moisture or light intensity.",
+    "category": "Environmental Variables and Field Measurements"
+  },
+  {
+    "term": "Biotic factor",
+    "definition": "A living component or biological interaction that influences an organism, such as predators, prey, competitors, parasites or vegetation.",
+    "category": "Environmental Variables and Field Measurements"
+  },
+  {
+    "term": "Humidity",
+    "definition": "The amount of water vapour in the air. Relative humidity expresses the amount present relative to the saturation level at that temperature.",
+    "category": "Environmental Variables and Field Measurements"
+  },
+  {
+    "term": "Microclimate",
+    "definition": "The climate conditions within a small, specific environment, such as beneath a log, within leaf litter or inside a rock crevice.",
+    "category": "Environmental Variables and Field Measurements"
+  },
+  {
+    "term": "Precipitation",
+    "definition": "Water falling from the atmosphere as rain, snow or other forms. In tropical field surveys, rainfall is often a relevant variable for amphibian activity.",
+    "category": "Environmental Variables and Field Measurements"
+  },
+  {
+    "term": "Relative humidity",
+    "definition": "The ratio of actual water-vapour pressure to saturation water-vapour pressure at the same temperature, expressed as a percentage.",
+    "category": "Environmental Variables and Field Measurements"
+  },
+  {
+    "term": "Soil moisture",
+    "definition": "The amount of water held in soil, influencing conditions for fossorial species, eggs, larvae and other organisms.",
+    "category": "Environmental Variables and Field Measurements"
+  },
+  {
+    "term": "Temperature",
+    "definition": "A measure of thermal conditions. For ecological interpretation, distinguish air temperature, substrate temperature and animal body temperature.",
+    "category": "Environmental Variables and Field Measurements"
+  },
+  {
+    "term": "Thermal gradient",
+    "definition": "A spatial or temporal change in temperature across an environment.",
+    "category": "Environmental Variables and Field Measurements"
+  },
+  {
+    "term": "Weather",
+    "definition": "Short-term atmospheric conditions at a particular time and place, including temperature, humidity, rainfall, wind and cloud cover.",
+    "category": "Environmental Variables and Field Measurements"
+  }
+]

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>South Indian Herpetofauna — Interactive Cladogram</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#17221b;--muted:#5d6b61;--panel:#f3f7f3;--border:#d5dfd7;--accent:#28734a;--badge:#e5f2e8}
+@media(prefers-color-scheme:dark){:root{--bg:#101713;--fg:#e7eee9;--muted:#a3b2a8;--panel:#1a251e;--border:#34453a;--accent:#82c99b;--badge:#243d2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px 16px 48px}h1{font-size:clamp(1.5rem,4vw,2.15rem);line-height:1.15;margin:0 0 8px}h2{font-size:1.1rem;margin:24px 0 8px}.subtitle,.muted{color:var(--muted)}.subtitle{margin:0 0 18px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.toolbar input{flex:1 1 240px;min-width:0}.toolbar input,button{font:inherit;border:1px solid var(--border);border-radius:9px;padding:10px 12px;background:var(--bg);color:var(--fg)}button{cursor:pointer}button:hover{border-color:var(--accent)}.legend{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}.pill{font-size:.72rem;border:1px solid var(--border);background:var(--badge);color:var(--fg);border-radius:5px;padding:2px 6px;white-space:nowrap}.status{font-size:.85rem;color:var(--muted);margin:8px 0}.tree{padding:0}.node{margin:5px 0}.branch{margin:5px 0 5px 14px;padding-left:12px;border-left:1px solid var(--border)}details>summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:flex-start;border:1px solid var(--border);border-radius:9px;padding:9px 10px;background:var(--panel);box-shadow:0 1px 3px #173d2c05}details>summary::-webkit-details-marker{display:none}details>summary:before{content:"＋";font-size:.8rem;color:var(--muted);width:12px;flex-shrink:0;padding-top:2px}details[open]>summary:before{content:"−"}.label{min-width:0;flex:1}.taxon{font-weight:650}.tag{display:block;font-size:.72rem;color:var(--muted);font-weight:500;letter-spacing:.02em}.note{display:block;font-size:.8rem;color:var(--muted);font-weight:400;margin-top:3px}.leaf{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--border);border-radius:9px;padding:9px 10px;margin:5px 0}.root>summary{border-color:var(--accent);border-width:2px}.hidden{display:none!important}.warning{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--panel);font-size:.88rem}.footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--border);padding-top:14px;margin-top:24px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.toolbar button:focus-visible,.toolbar input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:520px){main{padding:18px 12px 36px}.toolbar input{flex-basis:100%}.toolbar button{flex:1}}
+</style>
+</head>
+<body>
+<main>
+<h1>South Indian Herpetofauna</h1>
+<p class="subtitle">Interactive expandable regional tree · checklist families and genera · Western Ghats emphasis</p>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Search a family, genus, order or note…" aria-label="Search taxa">
+<button id="expand">Expand all</button><button id="collapse">Collapse all</button><button id="clear">Clear search</button>
+</div>
+<div class="legend"><span class="pill">Clade / order</span><span class="pill">Family</span><span class="pill">Genus</span><span class="pill">? Verify classification / placement</span></div>
+<div id="status" class="status">Open a branch to explore its descendants.</div>
+<div id="tree" class="tree"></div>
+<div class="footer">
+<strong>Scientific-use note:</strong> This is an educational regional starter tree, not a fully resolved, species-level phylogeny. Checklist family and genus labels are included for coverage, but the underlying checklist has not been fully taxonomically verified; labels marked “verify” require review. Branches beneath some higher clades are arranged for browsing and should not be interpreted as a definitive sequence of sister-group relationships. Confirm regional occurrence, accepted names, and family assignments against current taxonomic sources before publication. Endemicity labels indicate a regional emphasis and should be verified at species level.
+
+<section class="warning" aria-labelledby="references-heading" style="margin-top:16px">
+<h2 id="references-heading" style="margin:0 0 8px">Taxonomic references</h2>
+<ul>
+<li><a href="https://amphibiansoftheworld.amnh.org/" target="_blank" rel="noopener noreferrer">Amphibian Species of the World — American Museum of Natural History</a></li>
+<li><a href="https://amphibiaweb.org/" target="_blank" rel="noopener noreferrer">AmphibiaWeb — amphibian diversity and biology</a></li>
+<li><a href="https://reptile-database.reptarium.cz/" target="_blank" rel="noopener noreferrer">The Reptile Database — reptile taxonomy</a></li>
+<li><a href="https://tolweb.org/Lepidosauria/14914" target="_blank" rel="noopener noreferrer">Tree of Life Web Project — Lepidosauria</a></li>
+</ul>
+<p class="muted">These sources support taxonomic cross-checking; the tree topology itself is a simplified synthesis and should be checked against primary phylogenetic literature for research use.</p>
+</section>
+</div>
+</main>
+<script>
+const treeData = {
+ name:"Tetrapoda", tag:"ROOT · FOUR-LIMBED VERTEBRATES",
+ note:"Living amphibians and amniotes are the two major branches represented here.",
+ children:[
+  {name:"Amphibia",tag:"CLASS · LIVING AMPHIBIANS",note:"Batrachia comprises frogs and salamanders; caecilians form Gymnophiona.",children:[
+   {name:"Gymnophiona",tag:"ORDER · CAECILIANS",note:"Limbless amphibians; family assignments should follow one selected current taxonomy.",children:[
+    {name:"Ichthyophiidae",tag:"FAMILY",children:[{name:"Ichthyophis",tag:"GENUS"},{name:"Uraeotyphlus",tag:"GENUS · WESTERN GHATS"}]},
+    {name:"Indotyphlidae / Siphonopidae",tag:"FAMILY ASSIGNMENT TO VERIFY",uncertain:true,note:"Caecilian family limits and assignments vary among classifications.",children:[{name:"Gegeneophis",tag:"GENUS"},{name:"Indotyphlus",tag:"GENUS"}]}
+   ,
+     {name:"Grandisoniidae",tag:"FAMILY · CHECKLIST LABEL; VERIFY CURRENT PLACEMENT",uncertain:true,children:[]}]},
+   {name:"Batrachia",tag:"CLADE · FROGS + SALAMANDERS",children:[
+    {name:"Anura",tag:"ORDER · FROGS AND TOADS",children:[
+     {name:"Nasikabatrachidae",tag:"FAMILY · WESTERN GHATS ENDEMIC LINEAGE",children:[{name:"Nasikabatrachus",tag:"GENUS"}]},
+     {name:"Bufonidae",tag:"FAMILY",children:[{name:"Duttaphrynus",tag:"GENUS"},{name:"Pedostibes",tag:"GENUS · WESTERN GHATS"},{name:"Xanthophryne",tag:"GENUS · WESTERN GHATS"},{name:"Ghatophryne",tag:"GENUS · WESTERN GHATS"},
+     {name:"Beduka",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Blaira",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Firouzophrynus",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"}]},
+     {name:"Dicroglossidae",tag:"FAMILY",children:[{name:"Euphlyctis",tag:"GENUS"},{name:"Minervarya",tag:"GENUS"},{name:"Fejervarya",tag:"GENUS · CHECK SPECIES ASSIGNMENTS"},{name:"Hoplobatrachus",tag:"GENUS"},{name:"Sphaerotheca",tag:"GENUS"},{name:"Limnonectes",tag:"GENUS"},
+     {name:"Phrynoderma",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"}]},
+     {name:"Microhylidae",tag:"FAMILY",children:[{name:"Microhyla",tag:"GENUS"},{name:"Uperodon",tag:"GENUS"},{name:"Ramanella",tag:"GENUS"},{name:"Melanobatrachus",tag:"GENUS · WESTERN GHATS"},
+     {name:"Mysticellus",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"}]},
+     {name:"Rhacophoridae",tag:"FAMILY",children:[{name:"Rhacophorus",tag:"GENUS"},{name:"Polypedates",tag:"GENUS"},{name:"Raorchestes",tag:"GENUS · WESTERN GHATS RADIATION"},{name:"Mercurana",tag:"GENUS · WESTERN GHATS"},{name:"Ghatixalus",tag:"GENUS · WESTERN GHATS"},{name:"Beddomixalus",tag:"GENUS · WESTERN GHATS"},
+     {name:"Pseudophilautus",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Tamixalus",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"}]},
+     {name:"Ranidae",tag:"FAMILY",children:[{name:"Indosylvirana",tag:"GENUS"},{name:"Clinotarsus",tag:"GENUS"},{name:"Hydrophylax",tag:"GENUS"},{name:"Sylvirana",tag:"GENUS · VERIFY REGIONAL SPECIES"},
+     {name:"Hylarana",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"}]},
+     {name:"Micrixalidae",tag:"FAMILY · WESTERN GHATS ENDEMIC LINEAGE",children:[{name:"Micrixalus",tag:"GENUS · TORRENT FROGS"}]},
+     {name:"Ranixalidae",tag:"FAMILY · WESTERN GHATS ENDEMIC LINEAGE",children:[{name:"Indirana",tag:"GENUS"},{name:"Walkerana",tag:"GENUS"}]},
+     {name:"Nyctibatrachidae",tag:"FAMILY · WESTERN GHATS RADIATION",children:[{name:"Nyctibatrachus",tag:"GENUS"}]},
+     {name:"Astrobatrachidae",tag:"FAMILY",children:[{name:"Astrobatrachus",tag:"GENUS · WESTERN GHATS"}]}
+    ]},
+    {name:"Caudata / Urodela",tag:"ORDER · SALAMANDERS AND NEWTS",note:"Included to show amphibian relationships; no extant native South Indian salamander fauna is known."}
+   ]}
+  ]},
+  {name:"Amniota",tag:"CLADE · AMNIOTIC VERTEBRATES",children:[
+   {name:"Mammalia",tag:"OUTGROUP · CONTEXT ONLY",note:"Not herpetofauna; shown to clarify the amniote split."},
+   {name:"Sauropsida",tag:"CLADE · REPTILES INCLUDING BIRDS",note:"Birds are living dinosaurs and therefore nested within Reptilia in evolutionary classifications.",children:[
+    {name:"Testudines",tag:"ORDER · TURTLES",children:[
+     {name:"Geoemydidae",tag:"FAMILY",children:[{name:"Melanochelys",tag:"GENUS"},{name:"Pangshura",tag:"GENUS"},{name:"Vijayachelys",tag:"GENUS · WESTERN GHATS"},{name:"Morenia",tag:"GENUS · VERIFY REGIONAL OCCURRENCE"}]},
+     {name:"Testudinidae",tag:"FAMILY",children:[{name:"Indotestudo",tag:"GENUS"},{name:"Geochelone",tag:"GENUS · CHECK CURRENT SPECIES PLACEMENT"}]},
+     {name:"Trionychidae",tag:"FAMILY",children:[{name:"Nilssonia",tag:"GENUS"},{name:"Lissemys",tag:"GENUS"}]}
+    ]},
+    {name:"Crocodylia",tag:"ORDER",children:[{name:"Crocodylidae",tag:"FAMILY",children:[{name:"Crocodylus",tag:"GENUS · MUGGER CROCODILE"}]}]},
+    {name:"Lepidosauria",tag:"CLADE",children:[
+     {name:"Rhynchocephalia",tag:"ORDER · CONTEXT ONLY",note:"Tuatara; absent from India."},
+     {name:"Squamata",tag:"ORDER · LIZARDS AND SNAKES",note:"Broad higher-level groupings are shown; not every family-level relationship is resolved here.",children:[
+      {name:"Gekkota",tag:"MAJOR SQUAMATE LINEAGE",children:[
+       {name:"Gekkonidae",tag:"FAMILY",children:[{name:"Cnemaspis",tag:"GENUS · WESTERN GHATS RADIATION"},{name:"Hemidactylus",tag:"GENUS"},{name:"Cyrtodactylus",tag:"GENUS"},{name:"Calodactylodes",tag:"GENUS"},{name:"Hemiphyllodactylus",tag:"GENUS"},
+     {name:"Dravidogecko",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Gehyra",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Lepidodactylus",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"}]}
+      ]},
+      {name:"Scincoidea",tag:"MAJOR SQUAMATE LINEAGE",children:[
+       {name:"Scincidae",tag:"FAMILY",children:[{name:"Eutropis",tag:"GENUS"},{name:"Lygosoma",tag:"GENUS"},{name:"Ristella",tag:"GENUS · WESTERN GHATS"},{name:"Kaestlea",tag:"GENUS · WESTERN GHATS"},{name:"Subdoluseps",tag:"GENUS · VERIFY REGIONAL RECORDS"},
+     {name:"Chalcides",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Dasia",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Dravidoseps",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Lankascincus",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Riopa",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Sphenomorphus",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"}]}
+      ]},
+      {name:"Lacertoidea",tag:"MAJOR SQUAMATE LINEAGE",children:[
+       {name:"Lacertidae",tag:"FAMILY",children:[{name:"Ophisops",tag:"GENUS"}]}
+      ]},
+      {name:"Toxicofera",tag:"MOLECULARLY SUPPORTED CLADE",note:"Includes Iguania, Anguimorpha and Serpentes in widely used molecular hypotheses.",children:[
+       {name:"Iguania",tag:"CLADE",children:[
+        {name:"Agamidae",tag:"FAMILY",children:[{name:"Calotes",tag:"GENUS"},{name:"Monilesaurus",tag:"GENUS · WESTERN GHATS"},{name:"Salea",tag:"GENUS · WESTERN GHATS"},{name:"Psammophilus",tag:"GENUS"},{name:"Sitana",tag:"GENUS"},{name:"Sarada",tag:"GENUS"},{name:"Draco",tag:"GENUS"},
+     {name:"Agasthyagama",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Microauris",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"}]},
+        {name:"Chamaeleonidae",tag:"FAMILY",children:[{name:"Chamaeleo",tag:"GENUS"}]}
+       ]},
+       {name:"Anguimorpha",tag:"CLADE",children:[{name:"Varanidae",tag:"FAMILY",children:[{name:"Varanus",tag:"GENUS"}]}]},
+       {name:"Serpentes",tag:"CLADE · SNAKES",note:"Family branches are grouped for navigation; their exact branching order is not asserted by this display.",children:[
+        {name:"Typhlopidae",tag:"FAMILY",children:[{name:"Indotyphlops",tag:"GENUS"},{name:"Argyrophis",tag:"GENUS"},
+     {name:"Grypotyphlops",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Pseudoindotyphlops",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"}]},
+        {name:"Gerrhopilidae",tag:"FAMILY",children:[{name:"Gerrhopilus",tag:"GENUS"}]},
+        {name:"Uropeltidae",tag:"FAMILY · WESTERN GHATS ENDEMIC RADIATION",children:[{name:"Uropeltis",tag:"GENUS"},{name:"Rhinophis",tag:"GENUS"},{name:"Plectrurus",tag:"GENUS"},{name:"Melanophidium",tag:"GENUS"},{name:"Teretrurus",tag:"GENUS"},
+     {name:"Platyplectrurus",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Pseudoplectrurus",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"}]},
+        {name:"Boidae",tag:"FAMILY",children:[{name:"Eryx",tag:"GENUS"}]},
+        {name:"Pythonidae",tag:"FAMILY",children:[{name:"Python",tag:"GENUS"}]},
+        {name:"Colubridae",tag:"FAMILY",children:[{name:"Ahaetulla",tag:"GENUS"},{name:"Boiga",tag:"GENUS"},{name:"Chrysopelea",tag:"GENUS"},{name:"Dendrelaphis",tag:"GENUS"},{name:"Lycodon",tag:"GENUS"},{name:"Oligodon",tag:"GENUS"},{name:"Ptyas",tag:"GENUS"},{name:"Xylophis",tag:"GENUS · WESTERN GHATS"},
+     {name:"Coelognathus",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Liopeltis",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Platyceps",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Proahaetulla",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Sibynophis",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"}]},
+        {name:"Elapidae",tag:"FAMILY",children:[{name:"Naja",tag:"GENUS"},{name:"Bungarus",tag:"GENUS"},{name:"Ophiophagus",tag:"GENUS"},
+     {name:"Calliophis",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Hydrophis",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Microcephalophis",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"}]},
+        {name:"Viperidae",tag:"FAMILY",children:[{name:"Daboia",tag:"GENUS"},{name:"Hypnale",tag:"GENUS"},{name:"Craspedocephalus",tag:"GENUS"},{name:"Trimeresurus",tag:"GENUS · CHECK CURRENT GENERIC LIMITS"},
+     {name:"Echis",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"}]}
+       ,
+     {name:"Acrochordidae",tag:"FAMILY · CHECKLIST LABEL; VERIFY CURRENT PLACEMENT",uncertain:true,children:[
+     {name:"Acrochordus",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"}]},
+     {name:"Homalopsidae",tag:"FAMILY · CHECKLIST LABEL; VERIFY CURRENT PLACEMENT",uncertain:true,children:[
+     {name:"Cerberus",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Dieurostus",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Gerarda",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"}]},
+     {name:"Natricidae",tag:"FAMILY · CHECKLIST LABEL; VERIFY CURRENT PLACEMENT",uncertain:true,children:[
+     {name:"Amphiesma",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Atretium",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Fowlea",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Rhabdophis",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Rhabdops",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"},
+     {name:"Sahyadriophis",tag:"GENUS · CHECKLIST RECORD; VERIFY CURRENT TAXONOMY"}]},
+     {name:"Pareidae",tag:"FAMILY · CHECKLIST LABEL; VERIFY CURRENT PLACEMENT",uncertain:true,children:[]}]}
+      ]}
+     ]}
+    ]}
+   ]}
+  ]}
+ ]
+};
+const treeEl=document.getElementById('tree'),search=document.getElementById('search'),status=document.getElementById('status');
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(n,root=false){
+ const el=document.createElement('div');el.className='node';el.dataset.search=(n.name+' '+(n.tag||'')+' '+(n.note||'')).toLowerCase();
+ const label='<span class="label"><span class="taxon">'+esc(n.name)+'</span><span class="tag">'+esc(n.tag||'TAXON')+'</span>'+(n.note?'<span class="note">'+esc(n.note)+'</span>':'')+'</span>'+(n.uncertain?'<span class="pill">? verify</span>':'');
+ if(n.children&&n.children.length){const d=document.createElement('details');if(root)d.open=true;const s=document.createElement('summary');if(root)s.className='root';s.innerHTML=label;d.appendChild(s);const b=document.createElement('div');b.className='branch';n.children.forEach(c=>b.appendChild(render(c)));d.appendChild(b);el.appendChild(d);}
+ else{el.className+=' leaf';el.innerHTML=label;}
+ return el;
+}
+treeEl.appendChild(render(treeData,true));
+function details(){return [...treeEl.querySelectorAll('details')]}
+document.getElementById('expand').addEventListener('click',()=>details().forEach(d=>d.open=true));
+document.getElementById('collapse').addEventListener('click',()=>details().forEach(d=>d.open=false));
+document.getElementById('clear').addEventListener('click',()=>{search.value='';filter('')});
+function filter(q){const nodes=[...treeEl.querySelectorAll('.node')];nodes.forEach(n=>n.classList.toggle('hidden',!!q&&!n.dataset.search.includes(q)));
+if(q){nodes.forEach(n=>{if(!n.classList.contains('hidden')){let p=n.parentElement;while(p&&p!==treeEl){if(p.classList.contains('node'))p.classList.remove('hidden');if(p.tagName==='DETAILS')p.open=true;p=p.parentElement;}}});const visible=nodes.filter(n=>!n.classList.contains('hidden')).length;status.textContent=visible+' matching taxa/groups and their ancestor branches.';}else status.textContent='Open a branch to explore its descendants.';}
+search.addEventListener('input',()=>filter(search.value.trim().toLowerCase()));
+</script>
+</body>
+</html>

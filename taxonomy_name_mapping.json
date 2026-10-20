@@ -1,0 +1,245 @@
+{
+  "generatedOn": "2026-10-20",
+  "purpose": "Name reconciliation reference only. Existing observation records were not modified.",
+  "mappings": [
+    {
+      "taxonId": "herpetoria-taxon-0088",
+      "oldName": "Micrixalus Sali",
+      "currentDatasetName": "Micrixalus sali",
+      "synonyms": [
+        "Micrixalus Sali"
+      ],
+      "sourceUrl": "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Micrixalidae/Micrixalus/Micrixalus-sali",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0563",
+      "oldName": "Melanophidium Bilineatum",
+      "currentDatasetName": "Melanophidium bilineatum",
+      "synonyms": [
+        "Melanophidium Bilineatum"
+      ],
+      "sourceUrl": "https://reptile-database.reptarium.cz/Melanophidium/bilineatum",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0581",
+      "oldName": "Tereturus Agumbensis",
+      "currentDatasetName": "Teretrurus agumbensis",
+      "synonyms": [
+        "Tereturus Agumbensis"
+      ],
+      "sourceUrl": "https://reptile-database.reptarium.cz/Teretrurus/agumbensis",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0582",
+      "oldName": "Tereturus albiventer",
+      "currentDatasetName": "Teretrurus albiventer",
+      "synonyms": [
+        "Tereturus albiventer"
+      ],
+      "sourceUrl": "https://reptile-database.reptarium.cz/advanced_search?genus=Teretrurus&submit=Search",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0583",
+      "oldName": "Tereturus hewstoni",
+      "currentDatasetName": "Teretrurus hewstoni",
+      "synonyms": [
+        "Tereturus hewstoni"
+      ],
+      "sourceUrl": "https://reptile-database.reptarium.cz/advanced_search?genus=Teretrurus&submit=Search",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0584",
+      "oldName": "Tereturus periyarensis",
+      "currentDatasetName": "Teretrurus periyarensis",
+      "synonyms": [
+        "Tereturus periyarensis"
+      ],
+      "sourceUrl": "https://reptile-database.reptarium.cz/advanced_search?genus=Teretrurus&submit=Search",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0585",
+      "oldName": "Tereturus rhodogaster",
+      "currentDatasetName": "Teretrurus rhodogaster",
+      "synonyms": [
+        "Tereturus rhodogaster"
+      ],
+      "sourceUrl": "https://reptile-database.reptarium.cz/advanced_search?genus=Teretrurus&submit=Search",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0586",
+      "oldName": "Tereturus sanguineus",
+      "currentDatasetName": "Teretrurus sanguineus",
+      "synonyms": [
+        "Tereturus sanguineus"
+      ],
+      "sourceUrl": "https://reptile-database.reptarium.cz/advanced_search?genus=Teretrurus&submit=Search",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0587",
+      "oldName": "Tereturus siruvaniensis",
+      "currentDatasetName": "Teretrurus siruvaniensis",
+      "synonyms": [
+        "Tereturus siruvaniensis"
+      ],
+      "sourceUrl": "https://reptile-database.reptarium.cz/advanced_search?genus=Teretrurus&submit=Search",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0588",
+      "oldName": "Tereturus travancoricus",
+      "currentDatasetName": "Teretrurus travancoricus",
+      "synonyms": [
+        "Tereturus travancoricus"
+      ],
+      "sourceUrl": "https://reptile-database.reptarium.cz/Teretrurus/travancoricus",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0469",
+      "oldName": "Gerrhophilus beddomei",
+      "currentDatasetName": "Gerrhopilus beddomei",
+      "synonyms": [
+        "Gerrhophilus beddomei"
+      ],
+      "sourceUrl": null,
+      "correctionNote": "Genus spelling corrected from the previous checklist entry; independent taxonomic verification remains pending.",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0470",
+      "oldName": "Gerrhophilus thurstoni",
+      "currentDatasetName": "Gerrhopilus thurstoni",
+      "synonyms": [
+        "Gerrhophilus thurstoni"
+      ],
+      "sourceUrl": null,
+      "correctionNote": "Genus spelling corrected from the previous checklist entry; independent taxonomic verification remains pending.",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0471",
+      "oldName": "Gerrhophilus tindalli",
+      "currentDatasetName": "Gerrhopilus tindalli",
+      "synonyms": [
+        "Gerrhophilus tindalli"
+      ],
+      "sourceUrl": null,
+      "correctionNote": "Genus spelling corrected from the previous checklist entry; independent taxonomic verification remains pending.",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0525",
+      "oldName": "Sibnyophis subpunctatus",
+      "currentDatasetName": "Sibynophis subpunctatus",
+      "synonyms": [
+        "Sibnyophis subpunctatus"
+      ],
+      "sourceUrl": null,
+      "correctionNote": "Genus spelling corrected from the previous checklist entry; independent taxonomic verification remains pending.",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0567",
+      "oldName": "Platyplecturus madurensis madurensis",
+      "currentDatasetName": "Platyplectrurus madurensis madurensis",
+      "synonyms": [
+        "Platyplecturus madurensis madurensis"
+      ],
+      "sourceUrl": null,
+      "correctionNote": "Genus spelling corrected from the previous checklist entry; independent taxonomic verification remains pending.",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0568",
+      "oldName": "Platyplecturus madurensis ruhanae",
+      "currentDatasetName": "Platyplectrurus madurensis ruhanae",
+      "synonyms": [
+        "Platyplecturus madurensis ruhanae"
+      ],
+      "sourceUrl": null,
+      "correctionNote": "Genus spelling corrected from the previous checklist entry; independent taxonomic verification remains pending.",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0569",
+      "oldName": "Platyplecturus trilinratus",
+      "currentDatasetName": "Platyplectrurus trilinratus",
+      "synonyms": [
+        "Platyplecturus trilinratus"
+      ],
+      "sourceUrl": null,
+      "correctionNote": "Genus spelling corrected from the previous checklist entry; independent taxonomic verification remains pending.",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0570",
+      "oldName": "Plecturus aureus",
+      "currentDatasetName": "Plectrurus aureus",
+      "synonyms": [
+        "Plecturus aureus"
+      ],
+      "sourceUrl": null,
+      "correctionNote": "Genus spelling corrected from the previous checklist entry; independent taxonomic verification remains pending.",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0571",
+      "oldName": "Plecturus guentheri",
+      "currentDatasetName": "Plectrurus guentheri",
+      "synonyms": [
+        "Plecturus guentheri"
+      ],
+      "sourceUrl": null,
+      "correctionNote": "Genus spelling corrected from the previous checklist entry; independent taxonomic verification remains pending.",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0572",
+      "oldName": "Plecturus perrotei",
+      "currentDatasetName": "Plectrurus perrotei",
+      "synonyms": [
+        "Plecturus perrotei"
+      ],
+      "sourceUrl": null,
+      "correctionNote": "Genus spelling corrected from the previous checklist entry; independent taxonomic verification remains pending.",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0573",
+      "oldName": "Pseudoplecturus canaricus",
+      "currentDatasetName": "Pseudoplectrurus canaricus",
+      "synonyms": [
+        "Pseudoplecturus canaricus"
+      ],
+      "sourceUrl": null,
+      "correctionNote": "Genus spelling corrected from the previous checklist entry; independent taxonomic verification remains pending.",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0523",
+      "oldName": "Rhabdops olivaceaus",
+      "currentDatasetName": "Rhabdops olivaceaus",
+      "synonyms": [],
+      "sourceUrl": "https://threatenedtaxa.org/index.php/JoTT/checklists/reptiles/westernghats",
+      "correctionNote": "Family reassigned from Colubridae to Natricidae to match the Western Ghats reptile checklist; review taxonomic scheme when updating the checklist.",
+      "observationRecordsAutoChanged": false
+    },
+    {
+      "taxonId": "herpetoria-taxon-0524",
+      "oldName": "Sahyadriophis beddomei",
+      "currentDatasetName": "Sahyadriophis beddomei",
+      "synonyms": [],
+      "sourceUrl": "https://threatenedtaxa.org/index.php/JoTT/checklists/reptiles/westernghats",
+      "correctionNote": "Family reassigned from Colubridae to Natricidae to match the Western Ghats reptile checklist; review taxonomic scheme when updating the checklist.",
+      "observationRecordsAutoChanged": false
+    }
+  ]
+}
