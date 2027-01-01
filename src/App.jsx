@@ -9,7 +9,7 @@ import { EthicalResource, PhotographyResource, FieldReference, Glossary } from "
 import { Cladogram } from "./Cladogram.jsx";
 import { WesternGhats } from "./WesternGhats.jsx";
 import { ProjectsWorkspace } from "./Projects.jsx";
-import { cloudConfigured, readCloudSession, loadWorkspace, saveWorkspace, hydrateCloudRecords, signOut as cloudSignOut } from "./cloudSync.js";
+import { cloudConfigured, readCloudSession, consumeAuthCallbackFromUrl, loadWorkspace, saveWorkspace, hydrateCloudRecords, signOut as cloudSignOut } from "./cloudSync.js";
 import { CloudAccess, CloudSetupRequired } from "./CloudAccess.jsx";
 import {
   Activity, Amphora, ArrowDownToLine, Camera, Check, ChevronDown, CircleHelp, Menu, Mountain,
@@ -21,6 +21,10 @@ const STORAGE_KEY = "herplog_observations_v1";
 const SETTINGS_KEY = "herpetoria_settings_v1";
 const DRAFT_KEY = "herplog_observation_draft_v1";
 const PROJECTS_KEY = "herpetoria_research_projects_v1";
+const DELETED_OBS_KEY = "herpetoria_deleted_obs_v1";
+const DELETED_PROJECTS_KEY = "herpetoria_deleted_projects_v1";
+function loadIdList(key) { try { const value = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(value) ? value.filter(id => typeof id === "string" && id) : []; } catch { return []; } }
+function saveIdList(key, list) { try { if (list.length) localStorage.setItem(key, JSON.stringify([...new Set(list)])); else localStorage.removeItem(key); } catch {} }
 function loadProjects() { try { const value = JSON.parse(localStorage.getItem(PROJECTS_KEY) || "[]"); return Array.isArray(value) ? value.filter(p => p && typeof p.id === "string" && typeof p.name === "string") : []; } catch { return []; } }
 // Preserve these stored labels for compatibility; codes are display aids, not new schema values.
 const habitats = ["Scrub forest", "Grassland", "Wetland", "Plantation / ornamental", "Built-up", "Evergreen / semi-evergreen forest", "Deciduous forest", "Agricultural land", "Stream / river", "Other"];
@@ -151,6 +155,8 @@ export default function App() {
   const [projects, setProjects] = useState(loadProjects);
   const [settings, setSettings] = useState(loadSettings);
   const [cloudSession, setCloudSession] = useState(readCloudSession);
+  const [authCallbackError, setAuthCallbackError] = useState("");
+  const [recoverySession, setRecoverySession] = useState(null);
   const [cloudReady, setCloudReady] = useState(!cloudConfigured);
   const [cloudStatus, setCloudStatus] = useState(cloudConfigured ? "Sign in required" : "Local mode · cloud not configured");
   const [networkRevision, setNetworkRevision] = useState(0);
@@ -184,6 +190,9 @@ export default function App() {
   const editingIdRef = useRef(editingId);
   const previousViewRef = useRef(view);
   const settingsBaselineRef = useRef(JSON.stringify(settings));
+  const deletedObsRef = useRef(loadIdList(DELETED_OBS_KEY));
+  const deletedProjectsRef = useRef(loadIdList(DELETED_PROJECTS_KEY));
+  const previousProjectsRef = useRef(projects);
   formRef.current = form;
   editingIdRef.current = editingId;
 
@@ -221,6 +230,43 @@ export default function App() {
     }
   }, [records]);
 
+  // Consume Supabase email verification / password recovery URL callbacks before routing overwrites the hash.
+  useEffect(() => {
+    if (!cloudConfigured) return undefined;
+    let active = true;
+    consumeAuthCallbackFromUrl().then(result => {
+      if (!active || !result) return;
+      if (result.error) {
+        setAuthCallbackError(result.error);
+        return;
+      }
+      if (result.session && result.type === "recovery") {
+        setRecoverySession(result.session);
+        setCloudSession(null);
+        return;
+      }
+      if (result.session) {
+        setAuthCallbackError("");
+        setCloudSession(result.session);
+        setCloudReady(false);
+        setCloudStatus("Email confirmed · loading private workspace…");
+        setNotice("Your email is confirmed and you are now signed in.");
+      }
+    });
+    return () => { active = false; };
+  }, []);
+
+  // Track project deletions made inside ProjectsWorkspace so cloud sync does not restore them.
+  useEffect(() => {
+    const currentIds = new Set(projects.map(project => project.id));
+    const removedIds = previousProjectsRef.current.map(project => project.id).filter(id => id && !currentIds.has(id));
+    if (removedIds.length) {
+      deletedProjectsRef.current = [...new Set([...deletedProjectsRef.current, ...removedIds])];
+      saveIdList(DELETED_PROJECTS_KEY, deletedProjectsRef.current);
+    }
+    previousProjectsRef.current = projects;
+  }, [projects]);
+
   // Load the private cloud workspace after authentication. Local and remote records are merged by ID;
   // the most recently edited record wins, avoiding a destructive first-login overwrite.
   useEffect(() => {
@@ -238,9 +284,12 @@ export default function App() {
       if (cancelled) return;
       if (session?.access_token) setCloudSession(session);
       if (workspace) {
+        const deletedObs = new Set(deletedObsRef.current);
+        const deletedProjects = new Set(deletedProjectsRef.current);
         setRecords(local => {
           const merged = new Map();
           [...local, ...(workspace.observations || [])].forEach(record => {
+            if (!record?.id || deletedObs.has(record.id)) return;
             const previous = merged.get(record.id);
             const recordTime = Date.parse(record.updatedAt || record.createdAt || 0) || 0;
             const previousTime = Date.parse(previous?.updatedAt || previous?.createdAt || 0) || 0;
@@ -250,7 +299,7 @@ export default function App() {
         });
         setProjects(local => {
           const merged = new Map();
-          [...local, ...(workspace.projects || [])].forEach(project => { const previous = merged.get(project.id); if (!previous || (Date.parse(project.updatedAt || project.createdAt || 0) || 0) >= (Date.parse(previous.updatedAt || previous.createdAt || 0) || 0)) merged.set(project.id, project); });
+          [...local, ...(workspace.projects || [])].forEach(project => { if (!project?.id || deletedProjects.has(project.id)) return; const previous = merged.get(project.id); if (!previous || (Date.parse(project.updatedAt || project.createdAt || 0) || 0) >= (Date.parse(previous.updatedAt || previous.createdAt || 0) || 0)) merged.set(project.id, project); });
           return [...merged.values()];
         });
         if (workspace.settings && Object.keys(workspace.settings).length) {
@@ -271,11 +320,24 @@ export default function App() {
       try {
         setCloudStatus("Syncing private workspace…");
         const settingsChanged = JSON.stringify(settings) !== settingsBaselineRef.current;
-        const result = await saveWorkspace(cloudSession, { observations: records, projects, settings }, { settingsChanged });
+        const pendingDeletedObs = [...deletedObsRef.current];
+        const pendingDeletedProjects = [...deletedProjectsRef.current];
+        const result = await saveWorkspace(cloudSession, { observations: records, projects, settings }, { settingsChanged, deletedObservationIds: pendingDeletedObs, deletedProjectIds: pendingDeletedProjects });
+        if (pendingDeletedObs.length) {
+          deletedObsRef.current = deletedObsRef.current.filter(id => !pendingDeletedObs.includes(id));
+          saveIdList(DELETED_OBS_KEY, deletedObsRef.current);
+        }
+        if (pendingDeletedProjects.length) {
+          deletedProjectsRef.current = deletedProjectsRef.current.filter(id => !pendingDeletedProjects.includes(id));
+          saveIdList(DELETED_PROJECTS_KEY, deletedProjectsRef.current);
+        }
         if (result.session?.access_token) setCloudSession(result.session);
         settingsBaselineRef.current = JSON.stringify(result.settings || settings);
         if (JSON.stringify(result.settings || {}) !== JSON.stringify(settings)) setSettings(result.settings || settings);
-        setProjects(current => JSON.stringify(current) === JSON.stringify(result.projects || []) ? current : (result.projects || []));
+        setProjects(current => {
+          const filteredProjects = (result.projects || []).filter(project => project?.id && !deletedProjectsRef.current.includes(project.id));
+          return JSON.stringify(current) === JSON.stringify(filteredProjects) ? current : filteredProjects;
+        });
         const localById = new Map(records.map(record => [record.id, record]));
         const remoteWinners = (result.observations || []).filter(record => {
           const local = localById.get(record.id);
@@ -290,6 +352,7 @@ export default function App() {
           let changed = false;
           const nextById = new Map(current.map(record => [record.id, record]));
           for (const incoming of remoteWinnerMap.values()) {
+            if (deletedObsRef.current.includes(incoming.id)) continue;
             const previous = nextById.get(incoming.id);
             const incomingTime = Date.parse(incoming.updatedAt || incoming.createdAt || 0) || 0;
             const previousTime = Date.parse(previous?.updatedAt || previous?.createdAt || 0) || 0;
@@ -322,7 +385,9 @@ export default function App() {
     finally {
       setCloudSession(null); setCloudReady(false); setCloudStatus("Signed out");
       setRecords([]); setProjects([]); setSettings(defaultSettings);
-      for (const key of [STORAGE_KEY, PROJECTS_KEY, SETTINGS_KEY, DRAFT_KEY]) { try { localStorage.removeItem(key); } catch {} }
+      for (const key of [STORAGE_KEY, PROJECTS_KEY, SETTINGS_KEY, DRAFT_KEY, DELETED_OBS_KEY, DELETED_PROJECTS_KEY]) { try { localStorage.removeItem(key); } catch {} }
+      deletedObsRef.current = [];
+      deletedProjectsRef.current = [];
     }
   };
 
@@ -447,10 +512,12 @@ export default function App() {
   }, [view]);
   const routeInitializedRef = useRef(false);
   useEffect(() => {
-    const valid = new Set(["observations","new","inventory","projects","ethical","photography","fieldguide","glossary","classification","cladogram","settings"]);
+    const valid = new Set(["observations","new","inventory","projects","ethical","photography","fieldguide","glossary","classification","cladogram","western-ghats","settings"]);
     if (!routeInitializedRef.current) {
+      const rawHash = window.location.hash;
+      if (/access_token=|refresh_token=|error_description=|type=recovery|type=signup/i.test(rawHash)) return;
       routeInitializedRef.current = true;
-      const hashView = window.location.hash.replace(/^#/, "");
+      const hashView = rawHash.replace(/^#/, "");
       const initial = valid.has(hashView) ? hashView : (valid.has(window.history.state?.herpetoriaView) ? window.history.state.herpetoriaView : "observations");
       window.history.replaceState({ ...(window.history.state || {}), herpetoriaView: initial }, "", `#${initial}`);
       if (initial !== view) setView(initial);
@@ -460,7 +527,7 @@ export default function App() {
     if (current !== view) window.history.pushState({ ...(window.history.state || {}), herpetoriaView: view }, "", `#${view}`);
   }, [view]);
   useEffect(() => {
-    const valid = new Set(["observations","new","inventory","projects","ethical","photography","fieldguide","glossary","classification","cladogram","settings"]);
+    const valid = new Set(["observations","new","inventory","projects","ethical","photography","fieldguide","glossary","classification","cladogram","western-ghats","settings"]);
     const onPopState = event => { const target = event.state?.herpetoriaView || window.location.hash.replace(/^#/, "") || "observations"; setView(valid.has(target) ? target : "observations"); setMobileMenuOpen(false); };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -658,7 +725,9 @@ export default function App() {
     setNotice(`Editing ${record.species || "observation"}. Save changes when finished.`);
   };
   const remove = id => {
-    if (!window.confirm("Delete this observation from this device? This cannot be undone.")) return;
+    if (!window.confirm("Delete this observation? This cannot be undone.")) return;
+    deletedObsRef.current = [...new Set([...deletedObsRef.current, id])];
+    saveIdList(DELETED_OBS_KEY, deletedObsRef.current);
     setRecords(old => old.filter(r => r.id !== id));
     if (editingId === id) setEditingId(null);
     setNotice("Observation deleted.");
@@ -683,7 +752,7 @@ export default function App() {
   };
 
   if (import.meta.env.PROD && !cloudConfigured) return <CloudSetupRequired />;
-  if (cloudConfigured && !cloudSession) return <CloudAccess onAuthenticated={session => { setCloudSession(session); setCloudReady(false); setCloudStatus("Connecting to private workspace…"); }} />;
+  if (cloudConfigured && !cloudSession) return <CloudAccess initialError={authCallbackError} recoverySession={recoverySession} onRecoveryComplete={session => { setRecoverySession(null); setAuthCallbackError(""); setCloudSession(session); setCloudReady(false); setCloudStatus("Password updated · connecting to workspace…"); setNotice("Your password has been updated."); }} onAuthenticated={session => { setAuthCallbackError(""); setRecoverySession(null); setCloudSession(session); setCloudReady(false); setCloudStatus("Connecting to private workspace…"); }} />;
   if (cloudConfigured && cloudSession && !cloudReady && cloudStatus.startsWith("Cloud connection error:")) return <main className="cloud-access-page"><section className="cloud-access-card"><img src={`${import.meta.env.BASE_URL || "/"}images/herpetoria-logo.png`} alt="Herpetoria" className="cloud-access-logo"/><div className="cloud-access-kicker"><Cloud size={15}/> PRIVATE WORKSPACE</div><h1>Could not connect</h1><p className="cloud-access-intro">{cloudStatus}</p><div className="cloud-security-note"><ShieldAlert size={18}/><span>Your local cache has not been replaced. Check your connection and Supabase configuration, then try again.</span></div><div className="settings-actions" style={{marginTop:18}}><button className="button secondary" onClick={() => window.location.reload()}>Try again</button><button className="button secondary" onClick={() => { setCloudReady(true); setCloudStatus("Offline cache · changes will sync when connection returns"); }}>Continue with local cache</button><button className="button primary" onClick={handleCloudSignOut}>Sign out</button></div></section></main>;
   if (cloudConfigured && cloudSession && !cloudReady) return <main className="cloud-access-page"><section className="cloud-access-card"><img src={`${import.meta.env.BASE_URL || "/"}images/herpetoria-logo.png`} alt="Herpetoria" className="cloud-access-logo"/><div className="cloud-access-kicker"><Cloud size={15}/> PRIVATE WORKSPACE</div><h1>Opening Herpetoria</h1><p className="cloud-access-intro">{cloudStatus}</p><div className="cloud-loading-line"/></section></main>;
 
@@ -761,7 +830,7 @@ export default function App() {
                   <div className="field-grid project-assignment-grid"><ChoiceSelect label="Research project (optional)" value={form.projectId || ""} options={["", ...projects.map(project => project.id)]} optionLabels={Object.fromEntries([["", "No project assigned"], ...projects.map(project => [project.id, project.name])])} onChange={v => update("projectId", v)} /></div>
                   <div className="location-actions"><button type="button" className="button secondary location-button" onClick={locate}><MapPin size={17}/> Use my current location</button><span className="location-tip">Coordinates are stored separately from the place name.</span></div>
                   <div className="field-grid location-privacy-grid"><div className="field field-full"><ChoiceChips label="Location privacy" value={form.geoPrivacy || "Private"} options={["Open","Obscured","Private"]} onChange={v => update("geoPrivacy",v)} icon={ShieldAlert}/><small>Open = exact coordinates in CSV; Obscured = coordinates rounded to two decimal places in CSV; Private = coordinates omitted from CSV. JSON backups preserve exact coordinates for restoration.</small></div></div>
-                  <div className="privacy-note"><ShieldAlert size={16}/><span>Herpetoria is currently local-only. CSV exports follow the selected privacy setting (Open = exact, Obscured = rounded, Private = coordinates omitted). JSON backups retain exact coordinates for restoration; keep backup files private.</span></div>
+                  <div className="privacy-note"><ShieldAlert size={16}/><span>{cloudConfigured && cloudSession ? "Your records sync privately to your signed-in account. " : "Herpetoria is currently local-only. "}CSV exports follow the selected privacy setting (Open = exact, Obscured = rounded, Private = coordinates omitted). JSON backups retain exact coordinates for restoration; keep backup files private.</span></div>
                 </section>
                 <section className="form-section">
                   <div className="section-heading"><span className="section-icon"><MapPin size={18}/></span><div><h2>Habitat and behaviour</h2><p>Use consistent categories to support ecological analysis later.</p></div></div>
@@ -887,7 +956,7 @@ export default function App() {
             </>
           )}
           {viewingRecord && <div className="detail-backdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setViewingRecord(null); }}><section className="record-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="record-detail-title"><div className="detail-heading"><div><span className="eyebrow">SAVED FIELD RECORD</span><h2 id="record-detail-title"><em>{viewingRecord.species || "Unidentified observation"}</em></h2><p>{viewingRecord.commonName || "Common name not recorded"}</p></div><button type="button" className="icon-button" aria-label="Close observation details" onClick={() => setViewingRecord(null)}><X size={18}/></button></div><div className="detail-grid"><div><span>Group</span><strong>{viewingRecord.group || "Unclassified"}</strong></div><div><span>Research project</span><strong>{viewingRecord.projectName || "Not assigned"}</strong></div><div><span>Individuals</span><strong>{viewingRecord.count || "Not recorded"}</strong></div><div><span>Observed at (local)</span><strong>{viewingRecord.observedAt ? viewingRecord.observedAt.replace("T", " ") : "Not recorded"}</strong></div><div><span>Locality</span><strong>{viewingRecord.location || "Not recorded"}</strong></div><div><span>Coordinates</span><strong>{viewingRecord.latitude && viewingRecord.longitude ? `${viewingRecord.latitude}, ${viewingRecord.longitude}` : "Not recorded"}</strong></div><div><span>Habitat / microhabitat</span><strong>{viewingRecord.habitat || "Not recorded"} · {viewingRecord.microhabitat || "Not recorded"}</strong></div><div><span>Behaviour</span><strong>{viewingRecord.behaviour || "Not recorded"}</strong></div><div><span>Identification confidence</span><strong>{viewingRecord.confidence || "Not recorded"}</strong></div><div><span>Weather</span><strong>{viewingRecord.weather || "Not recorded"}</strong></div><div><span>Temperature / humidity</span><strong>{viewingRecord.temperature ? `${viewingRecord.temperature} °C` : "Temperature not recorded"} · {viewingRecord.humidity ? `${viewingRecord.humidity}% RH` : "Humidity not recorded"}</strong></div><div><span>Record created</span><strong>{viewingRecord.createdAt ? new Date(viewingRecord.createdAt).toLocaleString() : "Not recorded for this older record"}</strong></div><div><span>Last edited</span><strong>{viewingRecord.updatedAt ? new Date(viewingRecord.updatedAt).toLocaleString() : "No edit timestamp recorded"}</strong></div></div>{viewingRecord.notes && <div className="detail-notes"><strong>Field notes</strong><p>{viewingRecord.notes}</p></div>}{(viewingRecord.photos?.length ? viewingRecord.photos : (viewingRecord.photoData ? [{name:viewingRecord.photoName || "Photograph",data:viewingRecord.photoData}] : [])).length > 0 && <div className="detail-photos">{(viewingRecord.photos?.length ? viewingRecord.photos : (viewingRecord.photoData ? [{name:viewingRecord.photoName || "Photograph",data:viewingRecord.photoData}] : [])).map((photo,i)=><figure key={`${photo.name}-${i}`}><img src={photo.data} alt={photo.name || `Observation photo ${i+1}`} onError={e => { e.currentTarget.style.display="none"; e.currentTarget.parentElement.classList.add("photo-load-error"); }}/><figcaption>{photo.name || `Photo ${i+1}`}</figcaption></figure>)}</div>}<div className="detail-actions"><button className="button secondary" onClick={() => setViewingRecord(null)}>Close</button><button className="button primary" onClick={() => { const r=viewingRecord; setViewingRecord(null); editRecord(r); }}><Pencil size={16}/> Edit record</button></div></section></div>}
-          <footer className="footer"><span>{settings.appName || "Herpetoria"} · {settings.caption || "Explore. Observe. Document."}</span><span>Field journal 1.12.0 <span className="footer-dot">•</span> India</span></footer>
+          <footer className="footer"><span>{settings.appName || "Herpetoria"} · {settings.caption || "Explore. Observe. Document."}</span><span>Field journal 1.14.0 <span className="footer-dot">•</span> India</span></footer>
         </div>
       </main>
     </div>
